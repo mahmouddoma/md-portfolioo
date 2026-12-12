@@ -14,7 +14,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../core/env';
 import { SectionBase } from '../core/section';
-import { PROJECTS, SKILL_GROUPS } from '../data';
+import { PROJECTS, TOOLBOX_ROWS } from '../data';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,11 +30,6 @@ gsap.registerPlugin(ScrollTrigger);
         <div class="about-head-copy">
           <div class="about-label">{{ t(T.about.label) }}</div>
           <h2 class="sec-title">{{ t(T.about.title) }}</h2>
-        </div>
-
-        <div class="about-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>{{ t(T.about.status) }}</span>
         </div>
       </header>
 
@@ -59,10 +54,11 @@ gsap.registerPlugin(ScrollTrigger);
         <div class="stat-item">
           <div class="stat-val-mask">
             <div class="stat-val" dir="ltr">
-              <b class="count" data-to="2">0</b><b class="accent-mark">+</b>
+              <b class="count" data-to="3">0</b><b class="accent-mark">+</b>
             </div>
           </div>
           <span class="stat-label">{{ t(T.about.years) }}</span>
+          <span class="stat-sub">{{ t(T.about.yearsSub) }}</span>
         </div>
 
         <div class="stat-item">
@@ -72,6 +68,7 @@ gsap.registerPlugin(ScrollTrigger);
             </div>
           </div>
           <span class="stat-label">{{ t(T.about.projects) }}</span>
+          <span class="stat-sub">{{ t(T.about.projectsSub) }}</span>
         </div>
 
         <div class="stat-item">
@@ -81,6 +78,7 @@ gsap.registerPlugin(ScrollTrigger);
             </div>
           </div>
           <span class="stat-label">{{ t(T.about.langs) }}</span>
+          <span class="stat-sub">{{ t(T.about.langsSub) }}</span>
         </div>
       </div>
 
@@ -92,21 +90,21 @@ gsap.registerPlugin(ScrollTrigger);
           <span class="skills-meta" dir="ltr">{{ pad(totalSkills - 1) }}</span>
         </div>
 
-        <div class="skill-rows">
-          @for (g of groups; track g.title.en; let i = $index) {
-            <div class="skill-row">
-              <div class="skill-row-line" aria-hidden="true"></div>
-              <div class="skill-row-title">
-                <span class="skill-idx" dir="ltr">{{ pad(i) }}</span>
-                <div class="skill-name-mask">
-                  <h5>{{ t(g.title) }}</h5>
-                </div>
-              </div>
-              <ul class="skill-items">
-                @for (s of g.items; track s) {
-                  <li class="skill-token">{{ s }}</li>
+        <div class="marquee-wrap" dir="ltr" [attr.aria-label]="t(T.about.skillsT)">
+          @for (row of toolboxRows; track $index; let rIdx = $index) {
+            <div class="marquee-row" [class.is-reverse]="rIdx === 1">
+              <div class="marquee-track">
+                @for (copy of [0, 1]; track copy) {
+                  <ul class="marquee-group" [attr.aria-hidden]="copy === 1 ? true : null">
+                    @for (item of row; track item.name) {
+                      <li class="tool-chip">
+                        <i [class]="item.icon + ' tool-icon'" aria-hidden="true"></i>
+                        <span>{{ item.name }}</span>
+                      </li>
+                    }
+                  </ul>
                 }
-              </ul>
+              </div>
             </div>
           }
         </div>
@@ -115,9 +113,9 @@ gsap.registerPlugin(ScrollTrigger);
   </section>`,
 })
 export class About extends SectionBase implements AfterViewInit, OnDestroy {
-  groups = SKILL_GROUPS;
+  toolboxRows = TOOLBOX_ROWS;
   total = PROJECTS.length;
-  totalSkills = SKILL_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+  totalSkills = TOOLBOX_ROWS.reduce((sum, r) => sum + r.length, 0);
   bioWords = computed(() => this.T.about.bio[this.i18n.lang()].split(' '));
 
   private host = inject(ElementRef<HTMLElement>);
@@ -196,22 +194,6 @@ export class About extends SectionBase implements AfterViewInit, OnDestroy {
           );
         });
 
-        // Header availability status
-        const status = el.querySelector('.about-status');
-        if (status) {
-          gsap.from(status, {
-            y: 14,
-            autoAlpha: 0,
-            duration: 0.65,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: el.querySelector('.about-head'),
-              start: 'top 90%',
-              once: true,
-            },
-          });
-        }
-
         // Snapshot ledger items stagger in cleanly
         const snapItems = el.querySelectorAll('.snap-item');
         if (snapItems.length) {
@@ -229,9 +211,9 @@ export class About extends SectionBase implements AfterViewInit, OnDestroy {
           });
         }
 
-        // Monumental metrics: masked slide-up + smooth count-up
+        // Compact metrics: masked slide-up + smooth count-up
         const statVals = el.querySelectorAll('.stat-val');
-        const statLabels = el.querySelectorAll('.stat-label');
+        const statLabels = el.querySelectorAll('.stat-label, .stat-sub');
         if (statVals.length) {
           const statsTl = gsap.timeline({
             scrollTrigger: {
@@ -254,8 +236,8 @@ export class About extends SectionBase implements AfterViewInit, OnDestroy {
               {
                 y: 12,
                 autoAlpha: 0,
-                duration: 0.55,
-                stagger: 0.1,
+                duration: 0.5,
+                stagger: 0.06,
                 ease: 'power2.out',
               },
               '-=0.55'
@@ -281,49 +263,22 @@ export class About extends SectionBase implements AfterViewInit, OnDestroy {
           });
         });
 
-        // Toolbox editorial rows: hairline draw + masked title + token cascade
-        el.querySelectorAll<HTMLElement>('.skill-row').forEach((row) => {
-          const line = row.querySelector('.skill-row-line');
-          const title = row.querySelector('h5');
-          const idx = row.querySelector('.skill-idx');
-          const tokens = row.querySelectorAll('.skill-token');
-
-          const rowTl = gsap.timeline({
+        // Toolbox marquee entrance
+        const marqueeRows = el.querySelectorAll('.marquee-row');
+        if (marqueeRows.length) {
+          gsap.from(marqueeRows, {
+            y: 18,
+            autoAlpha: 0,
+            stagger: 0.12,
+            duration: 0.65,
+            ease: 'power3.out',
             scrollTrigger: {
-              trigger: row,
+              trigger: el.querySelector('.marquee-wrap'),
               start: 'top 90%',
               once: true,
             },
           });
-
-          if (line) {
-            rowTl.fromTo(
-              line,
-              { scaleX: 0 },
-              { scaleX: 1, duration: 0.8, ease: 'power3.inOut' },
-              0
-            );
-          }
-          if (idx) {
-            rowTl.from(idx, { autoAlpha: 0, y: 10, duration: 0.45, ease: 'power2.out' }, 0.1);
-          }
-          if (title) {
-            rowTl.from(title, { yPercent: 105, duration: 0.65, ease: 'power3.out' }, 0.12);
-          }
-          if (tokens.length) {
-            rowTl.from(
-              tokens,
-              {
-                y: 14,
-                autoAlpha: 0,
-                stagger: 0.045,
-                duration: 0.45,
-                ease: 'power2.out',
-              },
-              0.2
-            );
-          }
-        });
+        }
       });
     });
 

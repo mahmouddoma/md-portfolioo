@@ -239,17 +239,20 @@ export const T = {
   about: {
     label: { en: 'PROFILE', ar: 'نبذة' },
     title: { en: 'About', ar: 'عني' },
-    bio: { en: 'Sole frontend developer at NileTronix, building enterprise systems end to end. On the side I build my own healthcare product and websites for clients. I care about clean architecture, fast screens and interfaces that feel right in Arabic and English.',
-           ar: 'مطور الفرونت إند الوحيد في NileTronix، بابني أنظمة مؤسسية من الأول للآخر. جنب الشغل بابني منتجي الصحي ومواقع لعملاء. بهتم بمعمارية نضيفة وشاشات سريعة وواجهات حاسسها صح بالعربي والإنجليزي.' },
+    bio: { en: "I'm Mahmoud Doma — an Angular Frontend Engineer who takes products from blank screen to production. I build enterprise systems, SaaS platforms, and client apps with clean architecture, fast screens, and interfaces that feel genuinely native in Arabic and English.",
+           ar: 'أنا محمود دومة — مهندس Angular Frontend ببني المنتجات من الصفر لحد الإطلاق. بشتغل على أنظمة مؤسسية ومنصات SaaS ومشاريع عملاء بمعمارية نضيفة وأداء سريع، وواجهات بتشتغل بسلاسة وطبيعية في العربي والإنجليزي.' },
     years: { en: 'Years of Angular', ar: 'سنين Angular' },
-    projects: { en: 'Projects & systems', ar: 'مشاريع وأنظمة' },
-    langs: { en: 'Bilingual RTL + LTR', ar: 'واجهات RTL و LTR' },
-    skillsT: { en: 'Toolbox', ar: 'الأدوات' },
+    yearsSub: { en: 'Production web apps & enterprise SaaS', ar: 'تطبيقات ويب إنتاجية وأنظمة مؤسسية' },
+    projects: { en: 'Shipped builds & systems', ar: 'مشاريع وأنظمة مُسلّمة' },
+    projectsSub: { en: '8 client & SaaS apps + 5 enterprise platforms', ar: '8 تطبيقات ومنتجات + 5 أنظمة مؤسسية' },
+    langs: { en: 'Native Bilingual UX', ar: 'تجربة ثنائية اللغة أصلية' },
+    langsSub: { en: 'True RTL & LTR architecture, zero hacks', ar: 'معمارية RTL و LTR حقيقية بدون ترقيع' },
+    skillsT: { en: 'Toolbox & Languages', ar: 'الأدوات ولغات البرمجة' },
     status: { en: 'Open to remote & relocation', ar: 'متاح للعمل عن بعد أو الانتقال' },
     snap: [
-      { k: { en: 'Current', ar: 'الحالي' }, v: { en: 'Sole Frontend Dev · NileTronix', ar: 'مطور فرونت إند وحيد · NileTronix' } },
-      { k: { en: 'Location', ar: 'الموقع' }, v: { en: 'Cairo, Egypt', ar: 'القاهرة، مصر' } },
-      { k: { en: 'Focus', ar: 'التركيز' }, v: { en: 'Enterprise Angular · Real-time · Bilingual UX', ar: 'أنظمة Angular · بيانات لحظية · واجهات ثنائية اللغة' } },
+      { k: { en: 'Role', ar: 'التخصص' }, v: { en: 'Angular Frontend Engineer · End-to-End UI', ar: 'مهندس Angular Frontend · واجهات متكاملة' } },
+      { k: { en: 'Location', ar: 'الموقع' }, v: { en: 'Cairo, Egypt · UTC+2', ar: 'القاهرة، مصر · UTC+2' } },
+      { k: { en: 'Focus', ar: 'التركيز' }, v: { en: 'Clean Architecture · Real-time · Bilingual UX', ar: 'معمارية نضيفة · بيانات لحظية · RTL و LTR' } },
     ],
   },
   exp: {
@@ -330,4 +333,31 @@ export const SKILL_GROUPS: SkillGroup[] = [
   { icon: 'fa-solid fa-layer-group', title: { en: 'Core & State', ar: 'الأساس وإدارة الحالة' }, items: ['Angular 19-21', 'TypeScript', 'RxJS', 'Signals', 'NgRx'] },
   { icon: 'fa-solid fa-bolt', title: { en: 'Real-time & Offline', ar: 'البيانات اللحظية والأوفلاين' }, items: ['SignalR', 'MQTT', 'Leaflet', 'IndexedDB', 'Web Workers'] },
   { icon: 'fa-solid fa-sliders', title: { en: 'UI, Motion & Quality', ar: 'الواجهة والحركة والجودة' }, items: ['PrimeNG', 'Chart.js', 'GSAP', 'RTL / i18n', 'Vitest'] },
+];
+
+export interface ToolboxItem { name: string; icon: string; }
+export const TOOLBOX_ROWS: [ToolboxItem[], ToolboxItem[]] = [
+  [
+    { name: 'Angular 19–21', icon: 'fa-brands fa-angular' },
+    { name: 'TypeScript', icon: 'fa-solid fa-code' },
+    { name: 'JavaScript', icon: 'fa-brands fa-js' },
+    { name: 'HTML5', icon: 'fa-brands fa-html5' },
+    { name: 'CSS3 / SCSS', icon: 'fa-brands fa-sass' },
+    { name: 'RxJS', icon: 'fa-solid fa-wave-square' },
+    { name: 'Signals', icon: 'fa-solid fa-bolt' },
+    { name: 'NgRx', icon: 'fa-solid fa-cubes' },
+  ],
+  [
+    { name: 'SignalR', icon: 'fa-solid fa-tower-broadcast' },
+    { name: 'MQTT', icon: 'fa-solid fa-satellite-dish' },
+    { name: 'Leaflet Maps', icon: 'fa-solid fa-map-location-dot' },
+    { name: 'IndexedDB', icon: 'fa-solid fa-database' },
+    { name: 'Web Workers', icon: 'fa-solid fa-microchip' },
+    { name: 'PrimeNG', icon: 'fa-solid fa-layer-group' },
+    { name: 'Chart.js', icon: 'fa-solid fa-chart-line' },
+    { name: 'GSAP', icon: 'fa-solid fa-wand-magic-sparkles' },
+    { name: 'RTL / i18n', icon: 'fa-solid fa-language' },
+    { name: 'Vitest', icon: 'fa-solid fa-flask' },
+    { name: 'Git', icon: 'fa-brands fa-git-alt' },
+  ],
 ];
