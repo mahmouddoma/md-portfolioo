@@ -334,22 +334,100 @@
 }
 
 @media (max-width: 640px) {
-  .stats {
+  .about {
+    padding: 72px $pad 64px;
+  }
+
+  .about-head {
+    gap: 12px 24px;
+    margin-bottom: 24px;
+  }
+
+  .about-lead {
+    gap: 24px;
+    padding: 28px 0;
+  }
+
+  .bio {
+    font-size: clamp(20px, 5.6vw, 26px);
+    line-height: 1.48;
+  }
+
+  [dir=rtl] .bio {
+    font-size: clamp(19px, 5.2vw, 24px);
+    line-height: 1.72;
+  }
+
+  .snap-ledger {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .snap-item {
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    dd {
+      font-size: 15px;
+    }
+  }
+
+  /* 2-up numeric metrics + full-width bilingual highlight below */
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 12px 0;
   }
 
   .stat-item {
-    padding: 24px 0;
+    padding: 20px 14px;
 
-    & + & {
+    &:first-child {
+      padding-inline-start: 0;
+    }
+
+    &:nth-child(2) {
+      padding-inline-end: 0;
+    }
+
+    &:nth-child(3) {
+      grid-column: 1 / -1;
+      padding-inline: 0;
       border-inline-start: 0;
       border-top: 1px solid $line;
     }
   }
 
+  .stat-val b {
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .stat-label {
+    font-size: 13px;
+  }
+
+  .skills {
+    padding-top: 32px;
+  }
+
+  .skill-row {
+    padding: 18px 0;
+  }
+
+  .skill-row-title h5 {
+    font-size: 19px;
+  }
+
   .skill-token {
-    font-size: 15px;
+    font-size: 14.5px;
 
     &:not(:last-child)::after {
       margin-inline: 10px;

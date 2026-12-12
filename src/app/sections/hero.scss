@@ -2,9 +2,19 @@
 
 .hero {
   height: 100vh;
+  height: 100svh; /* phones: ignore the collapsing URL bar so the CTA row never jumps */
   min-height: 620px;
   position: relative;
   z-index: 2;
+}
+
+/* Fallback stacks photo + copy on phones/tablets, so there it must grow with its content */
+@media (max-width: 899px) {
+  .hero.hero--fb {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
 }
 
 .hero-ui {
@@ -303,5 +313,128 @@
 
   .hero-fb {
     grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    align-content: center;
+  }
+}
+
+/* Phone: same editorial bottom-anchored composition, tuned for thumbs */
+@media (max-width: 640px) {
+  .hero {
+    min-height: 560px;
+  }
+
+  /* Soft floor scrim keeps the copy legible over the 3D portrait */
+  .hero-ui::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 62%;
+    background: linear-gradient(0deg, rgba(12, 11, 9, .92) 0%, rgba(12, 11, 9, .62) 45%, rgba(12, 11, 9, 0) 100%);
+    pointer-events: none;
+  }
+
+  .hero-bottom {
+    position: relative;
+    padding: 0 $pad calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-stack {
+    width: 100%;
+  }
+
+  .hero-loc {
+    font-size: 12.5px;
+    gap: 8px 12px;
+    margin-bottom: 14px;
+  }
+
+  .hero-name {
+    font-size: clamp(42px, 13vw, 64px);
+    line-height: .98;
+  }
+
+  [dir=rtl] .hero-name {
+    line-height: 1.22;
+  }
+
+  .hero-tag {
+    max-width: 34ch;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .hero-cta {
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
+
+  .hero-fb {
+    gap: 28px;
+    padding: calc(env(safe-area-inset-top, 0px) + 96px) $pad calc(40px + env(safe-area-inset-bottom, 0px));
+
+    .fb-photo {
+      width: min(100%, 360px);
+      aspect-ratio: 4 / 5;
+      max-height: 52svh;
+      justify-self: start;
+
+      img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+      }
+    }
+
+    h1 {
+      font-size: clamp(40px, 12vw, 60px);
+      margin: 10px 0 8px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* Narrow phones (320 px): stack the two CTAs */
+@media (max-width: 359px) {
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phone in landscape: height is the constraint, not width */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: 420px;
+  }
+
+  .hero-name {
+    font-size: clamp(36px, 13vh, 64px);
+  }
+
+  .hero-actions {
+    display: flex;
+    width: auto;
+    margin-top: 16px;
+  }
+
+  .hero-rail {
+    display: none;
   }
 }

@@ -9,7 +9,7 @@ import { UiState } from '../core/ui-state.service';
   encapsulation: ViewEncapsulation.None,
   styleUrl: './hero.scss',
   template: `
-  <section class="hero" id="top">
+  <section class="hero" id="top" [class.hero--fb]="!ui.gl()">
     @if (ui.gl()) {
       <div class="hero-ui ui">
         <div class="hero-bottom">

@@ -5,6 +5,9 @@ body{background:#0c0b09;color:#ede8df;font-family:'Space Grotesk','Cairo',sans-s
 html[lang=ar] body{font-family:'Cairo','Space Grotesk',sans-serif}
 a{color:inherit;text-decoration:none;cursor:pointer}
 button{font:inherit;cursor:pointer}
+/* Touch: no grey flash on tap (focus-visible rings stay), no iOS text auto-inflation */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,[role=tab],[tabindex]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :where(a,button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 main:focus{outline:none}
 .skip-link{position:fixed;top:-100px;inset-inline-start:16px;z-index:200;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;transition:top .2s ease}

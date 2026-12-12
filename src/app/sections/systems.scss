@@ -596,8 +596,9 @@
   }
 
   .sys-tab {
+    min-height: 64px;
     padding: 18px 14px;
-    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-columns: minmax(0, 1fr) 24px;
   }
 
   .tab-ind {
@@ -616,7 +617,7 @@
   }
 
   .sys-item.is-open .sys-tab {
-    background: rgba(255, 255, 255, .025);
+    background: rgba(255, 255, 255, .03);
 
     &::before { transform: scaleY(1); }
     .tab-num { color: $or; }
@@ -629,35 +630,75 @@
 
   .sys-inline {
     display: block;
-    padding: 6px 14px 24px 14px;
+    padding: 8px 14px 24px;
     animation: sysFadeIn .22s ease;
 
     .stage-desc {
       margin-top: 4px;
-      font-size: 15px;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .sys-constraints {
+      margin-top: 14px;
+      gap: 6px;
+    }
+
+    .constraint-tag {
+      font-size: 11.5px;
+      padding: 4px 10px;
     }
 
     .mobile-blueprint {
-      margin-top: 20px;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 16px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, .08);
       background: #0a0a0a;
+
+      .box-kicker {
+        margin-bottom: 14px;
+      }
     }
 
     .mobile-nodes {
       list-style: none;
       margin: 0;
       padding: 0;
+      padding-inline-start: 18px;
+      position: relative;
       display: grid;
-      gap: 14px;
+      gap: 12px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 5px;
+        top: 14px;
+        bottom: 14px;
+        width: 1.5px;
+        background: linear-gradient(180deg, rgba($or-rgb, .65), rgba($or-rgb, .2));
+      }
     }
 
     .mobile-node {
+      position: relative;
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .08);
       background: rgba(255, 255, 255, .025);
-      border-inline-start: 2px solid $or;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: -17px;
+        top: 17px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: $or;
+        box-shadow: 0 0 8px rgba($or-rgb, .6);
+      }
     }
 
     .m-node-top {
@@ -671,18 +712,49 @@
     .m-node-detail {
       margin-top: 6px;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: #bdbdbd;
     }
 
     .stack-box {
-      margin-top: 20px;
+      margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid #1c1c1c;
     }
+
+    .stack-list li {
+      font-size: 13px;
+
+      &:not(:last-child)::after {
+        margin-inline: 8px;
+      }
+    }
+
+    .m-nda {
+      margin-top: 14px;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .sys-head {
+    margin-bottom: 24px;
+    gap: 14px;
   }
 
-  [dir=rtl] .sys-inline {
-    padding: 6px 36px 24px 12px;
+  .sub {
+    font-size: 14.5px;
+  }
+
+  .sys-tab {
+    padding: 16px 10px;
+  }
+
+  .tab-name {
+    font-size: 16px;
+  }
+
+  .sys-inline {
+    padding: 6px 10px 22px;
   }
 }

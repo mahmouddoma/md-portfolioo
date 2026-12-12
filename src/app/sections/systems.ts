@@ -102,6 +102,8 @@ import { PROJECTS, Project } from '../data';
                     @for (s of p.stack; track s) { <li>{{ s }}</li> }
                   </ul>
                 </div>
+
+                <div class="nda-note m-nda">{{ t(T.sys.nda) }}</div>
               </div>
             }
           </div>

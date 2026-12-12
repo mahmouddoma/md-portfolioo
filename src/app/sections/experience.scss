@@ -364,3 +364,66 @@
     }
   }
 }
+
+@media (max-width: 640px) {
+  .exp {
+    padding: 72px $pad 64px;
+  }
+
+  .exp-head {
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .exp-sub {
+    font-size: 14.5px;
+  }
+
+  .journey-rail {
+    inset-inline-start: 10px;
+    top: 20px;
+    bottom: 20px;
+  }
+
+  .journey-list {
+    gap: 18px;
+  }
+
+  .stop,
+  .stop.is-alt {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 12px;
+
+    .stop-node {
+      padding-top: 20px;
+    }
+
+    .stop-card {
+      padding: 16px 16px 18px;
+      border-radius: 12px;
+    }
+  }
+
+  .node-ring {
+    width: 20px;
+    height: 20px;
+  }
+
+  .card-top {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-role {
+    font-size: 18px;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .card-tags {
+    margin-top: 14px;
+  }
+}

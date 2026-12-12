@@ -747,10 +747,12 @@
 .drawer {
   width: min(660px, 100vw);
   height: 100%;
+  height: 100dvh;
   background: #0d0d0d;
   border-inline-start: 1px solid $line;
   display: flex;
   flex-direction: column;
+  overscroll-behavior: contain;
   animation: slide-in-ltr .28s cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -1014,43 +1016,254 @@
   }
 }
 
+@media (hover: none) {
+  .work-spread:hover {
+    transform: none;
+    box-shadow: none;
+
+    .cinema-frame .media-el {
+      transform: none;
+    }
+  }
+}
+
 /* Mobile */
 @media (max-width: 680px) {
   .work-sec {
-    padding: 80px $pad 64px;
+    padding: 72px $pad 64px;
   }
 
   .work-head {
-    margin-bottom: 28px;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .work-sub {
+    font-size: 14.5px;
+  }
+
+  /* Single-row horizontal swipeable filter bar on mobile */
+  .work-filters {
+    flex-wrap: nowrap;
+    width: calc(100% + ($pad * 2));
+    margin-inline: calc($pad * -1);
+    padding-inline: $pad;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    scroll-snap-align: start;
+  }
+
+  .work-spread {
+    border-radius: 14px;
+  }
+
+  .frame-overlay-top {
+    top: 10px;
+    inset-inline: 10px;
+  }
+
+  .frame-domain {
+    max-width: calc(100% - 8px);
+    font-size: 10.5px;
+    padding: 4px 10px;
   }
 
   .spread-copy {
-    padding: 16px 18px 18px;
+    padding: 16px 16px 18px;
+  }
+
+  .spread-title {
+    font-size: 21px;
+  }
+
+  .spread-desc {
+    font-size: 13.5px;
+    -webkit-line-clamp: 3;
+  }
+
+  .spread-actions {
+    padding-top: 14px;
+    gap: 8px;
+  }
+
+  .act-case,
+  .act-live {
+    min-height: 44px;
+    padding: 0 15px;
+    justify-content: center;
+    flex: 1 1 auto;
   }
 
   .media-hover-pill {
     display: none;
   }
 
+  .art-stage {
+    padding: 20px;
+
+    .art-icon {
+      font-size: 26px;
+    }
+
+    .art-title {
+      font-size: 18px;
+    }
+
+    &.large {
+      padding: 22px;
+
+      .art-icon {
+        font-size: 32px;
+      }
+
+      .art-title {
+        font-size: 21px;
+      }
+    }
+  }
+
+  .archive-wrap {
+    margin-top: 48px;
+  }
+
+  .archive-head {
+    margin-bottom: 16px;
+  }
+
   .archive-row {
-    grid-template-columns: minmax(0, 1fr) 18px;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    grid-template-rows: auto auto;
+    row-gap: 10px;
+    column-gap: 12px;
     padding: 16px 10px;
-    gap: 12px;
+    min-height: 64px;
+  }
+
+  .row-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .row-name {
+    font-size: 16.5px;
   }
 
   .row-stack {
-    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    gap: 5px;
+
+    span {
+      font-size: 10.5px;
+      padding: 3px 8px;
+    }
+  }
+
+  .row-arrow {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  /* Bottom-sheet presentation for case study on phones */
+  .drawer-backdrop {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .drawer {
+    width: 100%;
+    height: 92dvh;
+    max-height: 92dvh;
+    border-inline-start: 0;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 20px 20px 0 0;
+    animation: sheet-up .28s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  [dir='rtl'] .drawer {
+    animation-name: sheet-up;
   }
 
   .drawer-top {
-    padding: 14px 18px;
+    position: relative;
+    padding: 18px 16px 12px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .2);
+      transform: translateX(-50%);
+    }
+  }
+
+  .drawer-close {
+    min-height: 44px;
+    padding: 0 14px;
   }
 
   .drawer-scroll {
-    padding: 18px 18px 28px;
+    padding: 16px 16px 24px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .drawer-head {
+    gap: 12px;
+    margin-bottom: 18px;
+
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .drawer-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .dnav-btn {
-    padding: 14px 16px;
+    min-width: 0;
+    min-height: 56px;
+    padding: 12px 14px;
+
+    .dnav-name {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(40px); opacity: .65; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    animation: none;
   }
 }
