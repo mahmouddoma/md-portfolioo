@@ -1,0 +1,366 @@
+@use '../../styles/vars' as *;
+
+.exp {
+  padding: 96px $pad 96px;
+}
+
+/* Header */
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 32px;
+  margin-bottom: 60px;
+}
+
+.exp-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: $or;
+  margin-bottom: 8px;
+}
+
+[dir=rtl] .exp-label {
+  letter-spacing: 0;
+}
+
+.exp-sub {
+  color: $mut;
+  margin-top: 10px;
+  max-width: 56ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.exp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border: 1px solid $line;
+  border-radius: 999px;
+  background: #0f0f0f;
+  color: #cfcfcf;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $or;
+    box-shadow: 0 0 10px $or;
+    flex-shrink: 0;
+  }
+}
+
+[dir=rtl] .exp-badge {
+  letter-spacing: 0;
+}
+
+/* Journey Canvas */
+.journey {
+  position: relative;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.journey-rail {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.journey-track,
+.journey-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+}
+
+.journey-track {
+  background: #222;
+}
+
+.journey-progress {
+  background: linear-gradient(180deg, rgba($or-rgb, .45) 0%, $or 65%, $or 100%);
+  box-shadow: 0 0 14px rgba($or-rgb, .35);
+  transform-origin: top;
+}
+
+.journey-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+/* Desktop Alternating Stop */
+.stop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+  align-items: start;
+  position: relative;
+}
+
+.stop-card {
+  grid-column: 1;
+  grid-row: 1;
+  background: #0f0f0f;
+  border: 1px solid $line;
+  border-radius: 14px;
+  padding: 24px 26px;
+  position: relative;
+  transition: border-color .25s ease, transform .25s ease;
+
+  &:hover {
+    border-color: #404040;
+  }
+}
+
+.stop.is-current .stop-card {
+  border-color: rgba($or-rgb, .4);
+  background: linear-gradient(180deg, rgba($or-rgb, .05) 0%, $panel 48%);
+
+  &:hover {
+    border-color: rgba($or-rgb, .65);
+  }
+}
+
+.stop-node {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.node-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: $panel;
+  border: 2px solid #3a3a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.node-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+  transition: background .3s ease, box-shadow .3s ease;
+}
+
+.stop.is-reached .node-ring {
+  border-color: $or;
+  box-shadow: 0 0 0 5px rgba($or-rgb, .12);
+
+  .node-core {
+    background: $or;
+    box-shadow: 0 0 10px $or;
+  }
+}
+
+.stop.is-current.is-reached .node-ring {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 7px rgba($or-rgb, .16);
+}
+
+/* Opposite-side Milestone Era Label */
+.stop-era {
+  grid-column: 3;
+  grid-row: 1;
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  user-select: none;
+}
+
+.era-year {
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: #242424;
+  transition: color .35s ease;
+}
+
+.stop.is-reached .era-year {
+  color: rgba($or-rgb, .55);
+}
+
+.era-when {
+  font-size: 13px;
+  font-weight: 600;
+  color: $mut;
+  letter-spacing: .02em;
+}
+
+/* Even stops swap sides */
+.stop.is-alt {
+  .stop-card {
+    grid-column: 3;
+  }
+
+  .stop-era {
+    grid-column: 1;
+    align-items: flex-end;
+    text-align: end;
+  }
+}
+
+/* Card Internals */
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.card-icon {
+  color: $or;
+  font-size: 13px;
+}
+
+.card-when {
+  color: #d0d0d0;
+  letter-spacing: .02em;
+}
+
+[dir=rtl] .card-when {
+  letter-spacing: 0;
+}
+
+.card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #2b2b2b;
+  background: #141414;
+  color: $mut;
+  font-size: 11.5px;
+  font-weight: 600;
+
+  &.live {
+    border-color: rgba($or-rgb, .35);
+    color: $ink;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $or;
+    box-shadow: 0 0 8px $or;
+    flex-shrink: 0;
+  }
+}
+
+.card-role {
+  font-size: clamp(19px, 1.65vw, 22px);
+  font-weight: 700;
+  color: $ink;
+  line-height: 1.3;
+}
+
+.card-org {
+  font-size: 13.5px;
+  color: $mut;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #b8b8b8;
+}
+
+.card-tags {
+  margin-top: 16px;
+  gap: 7px;
+
+  span {
+    background: #151515;
+    border-color: #2e2e2e;
+    color: #dcdcdc;
+    font-size: 12px;
+    padding: 4px 11px;
+  }
+}
+
+/* Mobile & Tablet: Single-sided vertical journey */
+@media (max-width: 959px) {
+  .exp {
+    padding: 68px $pad 68px;
+  }
+
+  .exp-head {
+    margin-bottom: 38px;
+  }
+
+  .journey-rail {
+    left: auto;
+    inset-inline-start: 11px;
+    transform: none;
+    top: 22px;
+    bottom: 22px;
+  }
+
+  .journey-list {
+    gap: 24px;
+  }
+
+  .stop,
+  .stop.is-alt {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 16px;
+
+    .stop-node {
+      grid-column: 1;
+      grid-row: 1;
+      padding-top: 22px;
+    }
+
+    .stop-card {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 20px;
+    }
+
+    .stop-era {
+      display: none;
+    }
+  }
+}

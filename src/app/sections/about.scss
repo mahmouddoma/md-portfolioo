@@ -1,0 +1,358 @@
+@use '../../styles/vars' as *;
+
+/* Editorial, card-free layout: hierarchy comes from type scale,
+   whitespace and neutral hairlines — not boxes or colored borders. */
+
+.about {
+  padding: 108px $pad 100px;
+  scroll-margin-top: 84px;
+}
+
+.about-inner {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+/* Header */
+.about-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px 32px;
+  margin-bottom: 40px;
+}
+
+.about-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: $or;
+  margin-bottom: 10px;
+}
+
+[dir=rtl] .about-label {
+  letter-spacing: 0;
+}
+
+.about-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: $mut;
+
+  .status-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $or;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid $or;
+      animation: about-pulse 2.4s cubic-bezier(.22, .61, .36, 1) infinite;
+    }
+  }
+}
+
+@keyframes about-pulse {
+  0% { transform: scale(.6); opacity: .8; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Neutral hairline separators (drawn by GSAP) */
+.about-rule {
+  height: 1px;
+  background: $line;
+  transform-origin: left center;
+}
+
+[dir=rtl] .about-rule {
+  transform-origin: right center;
+}
+
+/* Lead: big bio + plain ledger */
+.about-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr);
+  gap: 40px 72px;
+  align-items: start;
+  padding: 52px 0;
+}
+
+.bio {
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.38;
+  font-weight: 500;
+  letter-spacing: -.022em;
+  color: $ink;
+  max-width: 30ch;
+
+  .w {
+    will-change: opacity;
+  }
+}
+
+[dir=rtl] .bio {
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.snap-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-top: 8px;
+}
+
+.snap-item {
+  dt {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: $mut;
+    margin-bottom: 6px;
+  }
+
+  dd {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: $ink;
+  }
+}
+
+[dir=rtl] .snap-item dt {
+  letter-spacing: 0;
+}
+
+/* Monumental metrics — no boxes, just type + vertical hairlines */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 48px 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline: 32px;
+
+  &:first-child {
+    padding-inline-start: 0;
+  }
+
+  & + & {
+    border-inline-start: 1px solid $line;
+  }
+}
+
+.stat-val-mask {
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.stat-val {
+  display: inline-flex;
+  align-items: baseline;
+
+  b {
+    font-size: clamp(54px, 7vw, 108px);
+    font-weight: 700;
+    letter-spacing: -.045em;
+    line-height: .95;
+    font-variant-numeric: tabular-nums;
+    color: $ink;
+  }
+
+  .accent-mark {
+    color: $or;
+  }
+}
+
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: $mut;
+}
+
+/* Toolbox as editorial index rows */
+.skills {
+  padding-top: 48px;
+}
+
+.skills-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+
+  h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: $or;
+  }
+}
+
+[dir=rtl] .skills-head h4 {
+  letter-spacing: 0;
+}
+
+.skills-meta {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: $mut;
+}
+
+.skill-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr);
+  gap: 16px 48px;
+  align-items: baseline;
+  padding: 26px 0;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.skill-row-line {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: $line;
+  transform-origin: left center;
+}
+
+[dir=rtl] .skill-row-line {
+  transform-origin: right center;
+}
+
+.skill-row-title {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.skill-idx {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: $or;
+}
+
+.skill-name-mask {
+  overflow: hidden;
+}
+
+.skill-row-title h5 {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: $ink;
+}
+
+[dir=rtl] .skill-row-title h5 {
+  letter-spacing: 0;
+}
+
+.skill-items {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+}
+
+/* Plain text tokens separated by a subtle dot — no pills */
+.skill-token {
+  font-size: 16px;
+  font-weight: 500;
+  color: #cfc8bc;
+  transition: color .2s ease;
+
+  &:not(:last-child)::after {
+    content: '·';
+    color: $mut;
+    margin-inline: 14px;
+  }
+
+  &:hover {
+    color: $ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-status .status-dot::after {
+    animation: none;
+    opacity: .35;
+  }
+}
+
+@media (max-width: 959px) {
+  .about {
+    padding: 76px $pad 68px;
+  }
+
+  .about-lead {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 0;
+  }
+
+  .bio {
+    max-width: none;
+  }
+
+  .snap-ledger {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px 28px;
+    padding-top: 0;
+  }
+
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: 1fr;
+    padding: 12px 0;
+  }
+
+  .stat-item {
+    padding: 24px 0;
+
+    & + & {
+      border-inline-start: 0;
+      border-top: 1px solid $line;
+    }
+  }
+
+  .skill-token {
+    font-size: 15px;
+
+    &:not(:last-child)::after {
+      margin-inline: 10px;
+    }
+  }
+}

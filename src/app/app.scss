@@ -1,0 +1,19 @@
+@use '../styles/vars' as *;
+app-root{display:block;background:$bg;color:$ink}
+.root{position:relative}
+.glwrap{position:fixed;inset:0;z-index:0;canvas{width:100%;height:100%;display:block}}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:$or;transform:scaleX(0);transform-origin:left;z-index:100}
+[dir=rtl] .progress{transform-origin:right}
+.cursor{position:fixed;top:0;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:$or;pointer-events:none;z-index:99;opacity:0;transition:width .25s,height .25s,margin .25s;&.big{width:44px;height:44px;margin:-22px 0 0 -22px;opacity:.4!important}}
+body.hover-screen .cursor{width:60px;height:60px;margin:-30px 0 0 -30px;opacity:.5!important}
+@media (hover:none){.cursor{display:none}}
+.wipe{position:fixed;inset:0;background:$or;z-index:98;visibility:hidden;transform:translateX(-100%)}
+.ui{position:relative;z-index:5}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;cursor:pointer}
+.sec-title{font-size:clamp(32px,3.8vw,56px);letter-spacing:-.03em;font-weight:700}
+.btn{display:inline-block;padding:14px 24px;font-weight:700;border:1.5px solid $ink;transition:.2s;&.orange{background:$or;border-color:$or;color:$on-accent;&:hover{background:$ink;color:$bg;border-color:$ink}}&.line{background:transparent;&:hover{background:$ink;color:$bg}}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;span{border:1px solid #555;border-radius:99px;padding:4px 12px;font-size:12px;color:#ddd}}
+.sys,.about,.exp,.contact,.fb{background:$panel;position:relative;z-index:6;padding:130px $pad 90px;border-top:1px solid $line}
+.to-top{position:fixed;bottom:24px;inset-inline-end:24px;z-index:60;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid $line;background:rgba(15,15,15,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#dcdcdc;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,border-color .2s ease,color .2s ease;&.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}&:hover{border-color:$or;color:$or;.top-arrow{transform:translateY(-2px)}}&:focus-visible{outline:1.5px solid $or;outline-offset:2px}.top-arrow{transition:transform .2s ease}}
+@media (max-width:640px){.to-top{bottom:18px;inset-inline-end:18px;width:40px;height:40px}}
